@@ -12,6 +12,8 @@ final localStorageServiceProvider = Provider<LocalStorageService>((ref) {
 class Keys {
   // static String isIntroShown = 'SECOND_VISIT';
   static String userId = 'USER_ID';
+  static const String rememberEmail = 'REM_EMAIL';
+  static const String rememberPass = 'REM_PASS';
   // static String accessToken = 'ACCESS_TOKEN';
   // static String refreshToken = 'REFRESH_TOKEN';
 }

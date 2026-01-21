@@ -1,14 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../utils/constants/k_colors.dart';
-import '../../../utils/constants/k_styles.dart';
+import '/app/my_app.dart';
+import '/utils/constants/k_colors.dart';
+import '/utils/constants/k_styles.dart';
 
-final kHelpersProvider = Provider<AppHelpers>((ref) {
-  return AppHelpers();
+final kHelpersProvider = Provider<KHelpers>((ref) {
+  return KHelpers(ref);
 });
 
-class AppHelpers {
+class KHelpers {
+  final Ref _ref;
+  KHelpers(this._ref);
+
+  void showSnackBar({required String message, bool error = false}) {
+    _ref.read(snackKeyProvider).currentState?.showSnackBar(
+          snackbarcontent(
+            error: error,
+            message,
+          ),
+        );
+  }
+
   SnackBar snackbarcontent(String message, {bool error = false}) {
     return SnackBar(
       duration: const Duration(milliseconds: 1200),
@@ -23,6 +36,14 @@ class AppHelpers {
   }
 
   final List<BoxShadow> witBoxShadow = [
+    const BoxShadow(
+      offset: Offset(2, 2),
+      blurRadius: 12,
+      color: Color.fromRGBO(0, 0, 0, 0.16),
+    )
+  ];
+
+  static final List<BoxShadow> witBoxShadowstatic = [
     const BoxShadow(
       offset: Offset(2, 2),
       blurRadius: 12,

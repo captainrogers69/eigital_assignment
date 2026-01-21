@@ -6,10 +6,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sizer/sizer.dart';
 
-import '../utils/constants/k_assets.dart';
-import '../utils/constants/k_colors.dart';
-import '../utils/constants/k_routes.dart';
-import '../utils/constants/k_styles.dart';
+import '/presentation/auth/notifier/auth_notifier.dart';
+import '/utils/constants/k_assets.dart';
+import '/utils/constants/k_colors.dart';
+import '/utils/constants/k_routes.dart';
+import '/utils/constants/k_styles.dart';
 
 class SplashScreen extends HookConsumerWidget {
   static const id = KRoutes.splashScreen;
@@ -42,7 +43,7 @@ class SplashScreen extends HookConsumerWidget {
       Timer(const Duration(milliseconds: 800), () async {
         containerSize.value = 2;
         containerOpacity.value = 1;
-        // await ref.read(authNotifierProvider).fetchCurrentUser();
+        await ref.read(authNotifierProvider).fetchCurrentUser();
       });
     }
 

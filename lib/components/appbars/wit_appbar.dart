@@ -1,15 +1,11 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sizer/sizer.dart';
 
-import '/components/sizing_box.dart';
-import '/services/routing_service.dart';
 import '/utils/constants/k_colors.dart';
 import '/utils/constants/k_styles.dart';
-import '/utils/responsive/responsive.dart';
 
 class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final GlobalKey<ScaffoldState>? drawerKey;
@@ -37,7 +33,7 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Responsive.isTablet(context) || Responsive.isDesktop(context)
+    return /* Responsive.isTablet(context) || Responsive.isDesktop(context)
         ? PreferredSize(
             preferredSize: const Size.fromHeight(120.0),
             child: AppBar(
@@ -50,7 +46,7 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
                       : true,
               flexibleSpace: Container(),
               centerTitle: true,
-              backgroundColor: Colors.transparent,
+              backgroundColor: KColors.primaryColor,
               elevation: 0,
               leadingWidth: 100,
               actions: noActions! ? [] : actions ?? [],
@@ -61,7 +57,7 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
                       },
                       icon: const Icon(
                         Icons.menu,
-                        color: KColors.primaryColor,
+                        color: KColors.whiteColor,
                         size: 40,
                       ),
                     )
@@ -74,7 +70,7 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
                           Platform.isAndroid
                               ? Icons.arrow_back
                               : Icons.arrow_back_ios,
-                          color: KColors.primaryColor,
+                          color: KColors.whiteColor,
                           size: 40,
                         ),
                       ),
@@ -91,43 +87,28 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
               ),
             ),
           )
-        : shouldBack
+        : */
+        shouldBack
             ? AppBar(
-                backgroundColor: KColors.whiteColor,
+                backgroundColor: KColors.primaryColor,
                 // leadingWidth: Responsive.isMobile(context) ? 56 : 112,
-                leading:
-                    leading ?? const BackButton(color: KColors.primaryColor),
+                leading: leading ?? const BackButton(color: KColors.whiteColor),
                 automaticallyImplyLeading: shouldBack ? false : true,
                 actions: noActions! ? [] : actions ?? [],
                 centerTitle: false,
                 scrolledUnderElevation: 0,
                 elevation: 0,
-                title: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(
-                      'assets/splash_logo.png',
-                      height: 40,
-                      width: 40,
+                title: titleWidget ??
+                    Text(
+                      title,
+                      style: Kstyles.kAppBarTextStyle.copyWith(
+                        fontSize: shouldBack ? 15.5.sp : 15.sp,
+                        color: KColors.primaryColor,
+                      ),
                     ),
-                    const Sbw(w: 12),
-                    titleWidget ??
-                        Text(
-                          title,
-                          style: Kstyles.kAppBarTextStyle.copyWith(
-                            fontSize: shouldBack ? 15.5.sp : 15.sp,
-                            color: KColors.primaryColor,
-                          ),
-                        ),
-                  ],
-                ),
-                /* bottom: PreferredSize(
-              preferredSize: preferredSize,
-              child: bottom ?? const SizedBox(),
-            ), */
               )
             : AppBar(
-                backgroundColor: KColors.whiteColor,
+                backgroundColor: KColors.primaryColor,
                 automaticallyImplyLeading: drawerKey != null
                     ? true
                     : shouldBack
@@ -137,18 +118,26 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 centerTitle: false,
                 scrolledUnderElevation: 0,
                 elevation: 0,
-                leading: drawerKey == null
-                    ? const SizedBox.shrink()
-                    : IconButton(
-                        onPressed: () {
-                          drawerKey?.currentState?.openDrawer();
-                          log("pressed");
-                        },
-                        icon: const Icon(
-                          Icons.menu,
-                          color: KColors.primaryColor,
-                        ),
-                      ),
+                leading: leading ??
+                    (drawerKey == null
+                        ? const SizedBox.shrink()
+                        : IconButton(
+                            onPressed: () {
+                              try {
+                                // drawerKey?.currentState?.openEndDrawer();
+                                Scaffold.of(context).openDrawer();
+                                // log("pressed $drawerKey::${drawerKey?.currentState} :: ${drawerKey?.currentWidget} :: ${drawerKey?.currentContext}");
+                              } catch (e) {
+                                log("pressed $e");
+                              }
+                              // DialogService.drawerkey.currentState?.openDrawer();
+                              log("pressed");
+                            },
+                            icon: const Icon(
+                              Icons.menu,
+                              color: KColors.whiteColor,
+                            ),
+                          )),
                 // leadingWidth: 90,
                 title: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -165,10 +154,6 @@ class WitAppBar extends ConsumerWidget implements PreferredSizeWidget {
                     subtitleWidget ?? const SizedBox()
                   ],
                 ),
-                /* bottom: PreferredSize(
-              preferredSize: preferredSize,
-              child: bottom ?? const SizedBox(),
-            ), */
               );
   }
 

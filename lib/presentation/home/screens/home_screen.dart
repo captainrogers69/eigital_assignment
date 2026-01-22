@@ -1,51 +1,51 @@
+// ignore_for_file: deprecated_member_use
+
+import 'package:eigitalassignment/presentation/guests/screens/guests_listing_screen.dart';
+import 'package:eigitalassignment/presentation/home/screens/home_screen_tablet.dart';
+import 'package:eigitalassignment/utils/responsive/responsive.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '/components/app_drawer.dart';
 import '/components/appbars/wit_appbar.dart';
-import '/components/dialogs/k_dialog.dart';
-import '/presentation/auth/notifier/auth_notifier.dart';
-import '/services/dialog_service.dart';
-import '/services/routing_service.dart';
-import '/utils/constants/k_colors.dart';
+import '/presentation/guests/notifier/book_listing_notifier.dart';
 import '/utils/constants/k_routes.dart';
 
 class HomeScreen extends HookConsumerWidget {
   static const id = KRoutes.homeScreen;
   const HomeScreen({super.key});
 
-  static final GlobalKey<ScaffoldState> drawerkey = GlobalKey<ScaffoldState>();
-
+  // static final GlobalKey<ScaffoldState> drawerkey =
+  //     useMemoized(() => GlobalKey<ScaffoldState>());
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: WitAppBar(
-        title: "Hi there",
-        shouldBack: false,
-        leading: SizedBox.shrink(),
-        actions: [
-          IconButton(
-            onPressed: () async {
-              await ref.read(dialogServiceProvider).openDialog(
-                    dialog: KAlertDialog(
-                      title: "Log out",
-                      subtitle: "Are you sure you want to log out ?",
-                      onAction: () {
-                        ref.read(routingService).pop();
-                        ref.read(authNotifierProvider).logout();
-                      },
-                      onCancel: () {
-                        ref.read(routingService).pop();
-                      },
-                    ),
-                  );
-            },
-            icon: Icon(
-              Icons.logout_outlined,
-              color: KColors.errorColor,
-            ),
-          ),
-        ],
-      ),
+    final GlobalKey<ScaffoldState> drawerkey =
+        useMemoized(() => GlobalKey<ScaffoldState>());
+    useEffect(() {
+      ref.read(guestsListingNotifierProvider).fetchGuestsListing();
+      return null;
+    }, []);
+
+    final appbar = WitAppBar(
+      title: "",
+      shouldBack: false,
+      drawerKey: drawerkey,
+      actions: [],
     );
+
+    if (Responsive.isMobile(context)) {
+      return Scaffold(
+        key: drawerkey,
+        drawer: AppDrawer(
+          drawerkey: drawerkey,
+          isTablet: false,
+        ),
+        appBar: appbar,
+        body: GuestsListingScreen(),
+      );
+    } else {
+      return HomeScreenTablet();
+    }
   }
 }

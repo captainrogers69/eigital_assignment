@@ -7,6 +7,8 @@ import '../utils/helpers/app_helpers.dart';
 import '../utils/responsive/responsive.dart';
 import 'routing_service.dart';
 
+// GlobalKey<ScaffoldState> drawerkey = GlobalKey<ScaffoldState>();
+
 final dialogServiceProvider = Provider<DialogService>((ref) {
   return DialogService(ref);
 });
@@ -16,6 +18,7 @@ class DialogService {
   DialogService(this._ref);
 
   GlobalKey<NavigatorState> navigationKey = GlobalKey<NavigatorState>();
+  static GlobalKey<ScaffoldState> drawerkey = GlobalKey<ScaffoldState>();
 
   Future<void> openCupertinoSheet(
       {required Widget dialog, bool barrierDismissible = true}) async {

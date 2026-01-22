@@ -20,8 +20,8 @@ class AuthService {
       "email": email,
       "userId": email,
       "userName": "unkownuser1",
-      "fullName": "Unkown User",
-      "profilePic": KAssets.userNetworkImage,
+      "fullName": "Johnson Francisco",
+      "profilePic": KAssets.primeUserNetworkImage,
     };
     _ref
         .read(localStorageServiceProvider)

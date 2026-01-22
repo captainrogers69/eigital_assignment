@@ -10,7 +10,6 @@ import 'package:sizer/sizer.dart';
 
 import '/components/buttons/k_button.dart';
 import '/components/buttons/register_button.dart';
-import '/components/login_textfield.dart';
 import '/components/sizing_box.dart';
 import '/presentation/auth/notifier/auth_notifier.dart';
 import '/utils/constants/k_assets.dart';
@@ -21,6 +20,7 @@ import '/utils/enums/button_state.dart';
 import '/utils/responsive/responsive.dart';
 import '/utils/responsive/responsive_wrapper.dart';
 import '/utils/validators/login_validators.dart';
+import '../../../components/textfields/login_textfield.dart';
 
 class SignInScreen extends HookConsumerWidget {
   static const id = KRoutes.signInScreen;

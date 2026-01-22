@@ -88,7 +88,7 @@ class VerticallyDivider extends StatelessWidget {
     return Container(
       height: height ?? 21,
       width: width ?? 1.4,
-      color: color ?? Colors.grey[300],
+      color: color ?? Colors.grey[400],
     );
   }
 }

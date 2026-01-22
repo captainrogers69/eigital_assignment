@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:eigitalassignment/utils/constants/k_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_initicon/flutter_initicon.dart';
 
 import '/utils/constants/k_assets.dart';
 
@@ -43,7 +43,7 @@ class CacheImage extends StatelessWidget {
           fit: fit ?? BoxFit.cover,
           width: width ?? 45,
           height: height ?? 45,
-          imageBuilder: (context, url) {
+          placeholder: (context, url) {
             return Image.asset(
               KAssets.loadingGif,
               fit: BoxFit.cover,
@@ -51,10 +51,22 @@ class CacheImage extends StatelessWidget {
           },
           errorWidget: (context, url, error) {
             if (error.toString() == "Invalid image data") {}
-            return Initicon(
-              text: initialsProfile ?? image,
-              elevation: 4,
+            return ColoredBox(
+              color: KColors.darkDarkGreyColor,
+              child: Center(
+                child: Text(
+                  initialsProfile ?? image,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
             );
+            // return Initicon(
+            //   text: initialsProfile ?? '',
+            //   elevation: 4,
+            // );
           },
         ),
       ),

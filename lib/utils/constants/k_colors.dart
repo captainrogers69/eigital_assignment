@@ -5,6 +5,8 @@ class KColors {
     return WidgetStateProperty.all<Color>(color);
   }
 
+  static const Color scaffoldColor = Color(0xffF8F8F8);
+
   static const Color whiteColor = Colors.white;
   static const Color blackColor = Colors.black;
 
@@ -31,6 +33,6 @@ class KColors {
   static Color grey900 = Colors.grey[900]!;
   static const Color primaryTextGreyColor = Color(0xff565c68);
   static const Color iconGreyColor = Color(0xff949c98);
-  static const Color darkDarkGreyColor = Color(0xff40444d);
+  static const Color darkDarkGreyColor = Color(0xff666666);
   // static Color primaryColor = const Color(0xff2d9cdb);
 }

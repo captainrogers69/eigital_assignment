@@ -20,6 +20,7 @@ class KTheme {
       backgroundColor: KColors.primaryColor,
       titleTextStyle: Kstyles.kAppBarTextStyle.copyWith(color: KColors.grey600),
       iconTheme: const IconThemeData(color: KColors.whiteColor),
+      actionsIconTheme: const IconThemeData(color: KColors.whiteColor),
     ),
     textTheme: const TextTheme(bodyMedium: TextStyle(color: Colors.black)),
     buttonTheme: const ButtonThemeData(buttonColor: KColors.whiteColor),

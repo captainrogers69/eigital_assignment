@@ -4,11 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../app/splash_screen.dart';
-import '../components/routing/route_error.dart';
-import '../presentation/auth/screens/signin_screen.dart';
-import '../presentation/home/screens/home_screen.dart';
-import '../utils/constants/k_routes.dart';
+import '/app/splash_screen.dart';
+import '/components/routing/route_error.dart';
+import '/components/routing/routing_transition.dart';
+import '/data/models/guests_model.dart';
+import '/presentation/auth/screens/signin_screen.dart';
+import '/presentation/guests/screens/guests_details_screen.dart';
+import '/presentation/guests/screens/guests_listing_screen.dart';
+import '/presentation/home/screens/home_screen.dart';
+import '/utils/constants/k_routes.dart';
 import 'dialog_service.dart';
 
 final routingService = Provider<GoRouter>((ref) {
@@ -85,17 +89,17 @@ final routingService = Provider<GoRouter>((ref) {
           );
         },
       ),
-      /* GoRoute(
-        name: KRoutes.secondScreen,
-        path: KRoutes.secondScreen,
+      GoRoute(
+        name: KRoutes.guestListingScreen,
+        path: KRoutes.guestListingScreen,
         pageBuilder: (context, state) {
           // String det = state.extra as String;
           log("parameters :${state.pathParameters} :: Extra: ${state.extra}",
-              name: "GoRouter - Sales History");
+              name: "GoRouter - GuestsListingScreen");
           return CustomTransitionPage(
             key: state.pageKey,
-            child: const SalesHistoryScreen(),
-            name: KRoutes.secondScreen,
+            child: const GuestsListingScreen(),
+            name: KRoutes.guestListingScreen,
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
               return RoutingTransition(
@@ -105,7 +109,30 @@ final routingService = Provider<GoRouter>((ref) {
             },
           );
         },
-      ), */
+      ),
+      GoRoute(
+        name: KRoutes.guestDetailsScreen,
+        path: KRoutes.guestDetailsScreen,
+        pageBuilder: (context, state) {
+          // String det = state.extra as String;
+          log("parameters :${state.pathParameters} :: Extra: ${state.extra}",
+              name: "GoRouter - GuestsDetailsScreen");
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: GuestsDetailsScreen(
+              previousguest: state.extra as GuestsModel?,
+            ),
+            name: KRoutes.guestDetailsScreen,
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+              return RoutingTransition(
+                animation: animation,
+                child: child,
+              );
+            },
+          );
+        },
+      ),
     ],
     errorBuilder: (context, state) {
       log("widget: ${context.widget} -- error: ${state.error} ",

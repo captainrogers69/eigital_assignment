@@ -44,6 +44,16 @@ class AuthNotifier extends ChangeNotifier implements BaseAuthNotifier {
     });
   }
 
+  DateTime? _clockedTime;
+  DateTime? get clockedTime => _clockedTime;
+
+  void configClockedTime({required DateTime? state}) {
+    _clockedTime = state;
+    SchedulerBinding.instance.addPostFrameCallback((e) {
+      notifyListeners();
+    });
+  }
+
   @override
   Future<void> fetchRememberEmail(
       {required TextEditingController email,
@@ -76,6 +86,7 @@ class AuthNotifier extends ChangeNotifier implements BaseAuthNotifier {
         }
         UserModel user = UserModel.fromJson(fetchedUser);
         _configCurrentUser(state: user);
+        configClockedTime(state: DateTime.now());
         _ref
             .read(routingService)
             .pushReplacement(KRoutes.homeScreen, extra: "sign_in");
@@ -113,6 +124,7 @@ class AuthNotifier extends ChangeNotifier implements BaseAuthNotifier {
           Map<String, dynamic> decoded = jsonDecode(currentUser) ?? {};
           UserModel user = UserModel.fromJson(decoded);
           _configCurrentUser(state: user);
+          configClockedTime(state: DateTime.now());
           // await _ref.read(remoteConfigServiceProvider).checkforRestriction();
           await checkAppVersion();
           _ref.read(routingService).pushReplacement(KRoutes.homeScreen);

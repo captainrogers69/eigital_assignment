@@ -1,3 +1,4 @@
+import 'package:eigitalassignment/utils/responsive/responsive.dart';
 import 'package:flutter/material.dart';
 
 import '/utils/constants/k_colors.dart';
@@ -70,8 +71,24 @@ class _ProfileMetaRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Row(
+            if (Responsive.isMobile(context))
+              Expanded(
+                child: Row(
+                  children: [
+                    Text(
+                      label,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    if (icon != null) ...[
+                      const SizedBox(width: 4),
+                      Icon(icon, size: 16, color: KColors.grey600),
+                      const SizedBox(width: 4),
+                    ],
+                  ],
+                ),
+              )
+            else
+              Row(
                 children: [
                   Text(
                     label,
@@ -84,7 +101,6 @@ class _ProfileMetaRow extends StatelessWidget {
                   ],
                 ],
               ),
-            ),
             Text(
               value,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

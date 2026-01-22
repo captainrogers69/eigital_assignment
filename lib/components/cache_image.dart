@@ -43,12 +43,19 @@ class CacheImage extends StatelessWidget {
           fit: fit ?? BoxFit.cover,
           width: width ?? 45,
           height: height ?? 45,
-          placeholder: (context, url) {
+          // placeholder: (context, url) {
+          //   return Image.asset(
+          //     KAssets.loadingGif,
+          //     fit: BoxFit.cover,
+          //   );
+          // },
+          progressIndicatorBuilder: (context, url, progress) {
             return Image.asset(
               KAssets.loadingGif,
               fit: BoxFit.cover,
             );
           },
+          // cacheManager: ImageCacheService.instance.cacheManager,
           errorWidget: (context, url, error) {
             if (error.toString() == "Invalid image data") {}
             return ColoredBox(

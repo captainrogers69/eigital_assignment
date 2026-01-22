@@ -1,3 +1,5 @@
+import 'package:eigitalassignment/presentation/home/screens/home_screen_tablet.dart';
+import 'package:eigitalassignment/utils/responsive/responsive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -39,6 +41,29 @@ class GuestsListingScreen extends HookConsumerWidget {
             child: CustomScrollView(
               controller: scroll,
               slivers: <Widget>[
+                if (!Responsive.isMobile(context))
+                  SliverToBoxAdapter(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        TextButton(
+                          onPressed: () {
+                            ref.read(guesDrawerOpenProvider.notifier).state =
+                                false;
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.arrow_back_ios,
+                              ),
+                              Text("Settings"),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 if ((listedGuests.data ?? []).isNotEmpty)
                   SliverToBoxAdapter(
                     child: Padding(
@@ -48,9 +73,10 @@ class GuestsListingScreen extends HookConsumerWidget {
                         hintText: "Search by Guest name",
                         search: search,
                         onFilterPressed: () {
-                          // ref.read(dialogProvider).openSheet(
-                          //       dialog: RfqListingFilterSheet(),
-                          //     );
+                          //TODO: handle search and filters here
+                          /* ref.read(dialogProvider).openSheet(
+                                dialog: BooksListingFilterSheet(),
+                              ); */
                         },
                       ),
                     ),

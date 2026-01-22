@@ -1,3 +1,4 @@
+import 'package:eigitalassignment/utils/constants/k_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sizer/sizer.dart';
@@ -7,9 +8,11 @@ import '/utils/constants/k_colors.dart';
 
 class AppDrawer extends StatelessWidget {
   final GlobalKey<ScaffoldState>? drawerkey;
+  final String version;
   final bool isTablet;
   const AppDrawer({
     required this.isTablet,
+    required this.version,
     this.drawerkey,
     super.key,
   });
@@ -57,6 +60,7 @@ class AppDrawer extends StatelessWidget {
               ),
               PrimeDrawerItem(
                 onPressed: () {},
+                version: version,
                 icon: KAssets.splashIcon,
               ),
             ],
@@ -69,11 +73,12 @@ class AppDrawer extends StatelessWidget {
 
 class PrimeDrawerItem extends StatelessWidget {
   final void Function() onPressed;
+  final String icon, version;
   final Widget? widget;
-  final String icon;
   const PrimeDrawerItem({
     required this.onPressed,
     required this.icon,
+    this.version = '',
     this.widget,
     super.key,
   });
@@ -82,12 +87,43 @@ class PrimeDrawerItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => onPressed(),
+      splashColor: KColors.transparentColor,
+      highlightColor: KColors.transparentColor,
       child: Padding(
         padding: EdgeInsets.only(bottom: 30.sp),
-        child: widget ??
-            SvgPicture.asset(
-              icon,
-            ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            widget ??
+                SvgPicture.asset(
+                  icon,
+                ),
+            if (version.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "ver $version",
+                      style: Kstyles.kHintStyle.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: KColors.whiteColor,
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                    Text(
+                      "FL 3.3.6",
+                      style: Kstyles.kHintStyle.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: KColors.whiteColor,
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

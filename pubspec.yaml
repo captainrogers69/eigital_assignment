@@ -24,7 +24,7 @@ dependencies:
   iconly: ^1.0.1
   google_fonts: ^6.3.0
   flutter_secure_storage: ^10.0.0
-  package_info_plus: ^9.0.0
+  package_info_plus: ^8.3.0
   cached_network_image: ^3.4.1
   flutter_cache_manager: ^3.4.1
   flutter_svg: ^2.2.0
